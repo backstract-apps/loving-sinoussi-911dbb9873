@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: loving-sinoussi-911dbb9873-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-544225-coll-7ff71e1b6796444cb9d0a7c5ea378380/ # e.g. /infallible-naveen-... loving-sinoussi-911dbb9873/
+  scaleTargetRef:
+    name: loving-sinoussi-911dbb9873-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: loving-sinoussi-911dbb9873-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
